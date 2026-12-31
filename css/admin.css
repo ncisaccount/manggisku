@@ -1,0 +1,10 @@
+nav{width:240px;overflow-y:auto}.merek{font-size:16px;padding:4px 8px 14px;border-bottom:1px solid #fff3}small{display:block;font-weight:400;font-size:12px}
+nav button,nav a{flex-shrink:0;font-size:13px}nav a{color:#fff;text-decoration:none;font-weight:600;padding:12px;border-top:1px solid #fff3}.akun{margin-top:auto;padding:12px;border-top:1px solid #fff3;font-weight:600}
+main{margin-left:240px;padding:0}.judul{background:#fff;border-bottom:1px solid #E3E8DC;padding:16px 32px}.judul h1{margin:0}.judul p{margin:2px 0 0;font-size:12px;color:#555}.badan{padding:28px 32px;max-width:1200px}
+.card{box-shadow:0 2px 8px #0000000a}h2{font-size:17px;margin:0 0 12px}.kanan{float:right}form p.kanan{float:none;text-align:right}
+.kartu4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:16px}.kartu4 .card{margin:0}.angka strong{display:block;font-size:23px}.hijau{color:#3F7D16}.merah{color:#B91C1C}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.grafik{display:flex;align-items:flex-end;justify-content:space-around;height:175px;font-size:11px;text-align:center}.grafik i{display:block;width:30px;min-height:3px;background:#3F7D16;border-radius:6px 6px 0 0;margin:0 auto 6px}
+.garis{background:#E8EDDD;border-radius:9px;height:9px}.garis i{display:block;height:9px;background:#3F7D16;border-radius:9px}
+@media(max-width:700px){nav{width:auto}nav button,nav a{flex:0 0 auto;white-space:nowrap}.merek,.akun{display:none}main{margin:0;padding-bottom:80px}.judul,.badan{padding:14px}}
+@media print{main{margin:0}.judul{border:0}}
