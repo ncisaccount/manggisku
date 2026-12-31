@@ -3,6 +3,7 @@ const aman = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';
 let produk = [];
 let waToko = typeof WA_TOKO !== 'undefined' && !WA_TOKO.includes('x') ? WA_TOKO : '';
 function tampil(data) {
+  if (!data || !data.produk) throw new Error('Backend belum diperbarui (deploy New version).');
   const k = data.konten || {};
   document.querySelectorAll('[data-k]').forEach(n => { if (k[n.dataset.k]) n.textContent = k[n.dataset.k]; });
   el('promo').hidden = !k.promo;
@@ -39,4 +40,4 @@ el('pesan').onclick = async () => {
   el('pesan').disabled = false;
 };
 panggil('publik').then(tampil)
-  .catch(() => el('waktu').textContent = 'Harga gagal dimuat. Periksa koneksi lalu muat ulang.');
+  .catch(x => el('waktu').textContent = 'Harga gagal dimuat: ' + x.message);
