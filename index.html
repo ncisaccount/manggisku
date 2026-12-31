@@ -1,21 +1,32 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MANGGISKU · Manggis Segar</title><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#2F6412">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/toko.css"></head><body>
-<div class="bar-atas">Pengiriman lokal per zona · Harga diperbarui harian <span data-k="kontak"></span></div>
-<header><a class="logo" href="#">MANGGISKU<small>Segar dari kebun petani</small></a><nav-toko><a href="#katalog">Katalog</a><a href="#keunggulan">Keunggulan</a><a href="#tentang">Tentang Kami</a><a href="#kontak">Kontak</a></nav-toko></header>
-<div class="hero"><div class="isi hero-isi"><div><h1 data-k="judul">Dari Kebun Petani ke Meja Anda</h1><p data-k="subjudul">Manggis pilihan yang ditimbang dan disortir per grade, dengan harga harian yang jelas.</p>
-<a class="tombol" href="#katalog">Pesan Sekarang</a> <a class="tombol garis" href="#tentang">Kenali Kami</a></div>
-<div class="gambar"><i></i><img id="foto" src="foto/hero.jpg" alt="Manggis segar" onerror="this.hidden=true" onload="this.hidden=false"></div></div></div>
-<div class="promo isi" id="promo" hidden><b data-k="promo"></b><a class="tombol" href="#katalog">Pesan Sekarang</a></div>
-<section class="isi" id="katalog"><h2>Harga Hari Ini</h2><p id="waktu">Memuat harga…</p><div id="produk" class="grid"></div>
-<div class="card grid"><label>Nama<input id="nama" maxlength="60"></label><label>No. WhatsApp<input id="wa" type="tel"></label><label>Pengiriman<select id="zona"><option value="">Ambil sendiri</option></select></label><label>Alamat / catatan<input id="alamat" maxlength="150"></label></div>
-<button id="pesan" disabled>Buat Pesanan</button> <p id="hasil" role="status"></p></section>
-<section class="isi" id="keunggulan"><h2>Mengapa Memilih MANGGISKU?</h2><div class="grid unggul">
-<div class="card"><b>Sortir per grade</b><p>Setiap pasokan ditimbang lalu dipilah menjadi Super, A, dan B.</p></div>
-<div class="card"><b>Stok bergilir</b><p>Buah yang masuk lebih dulu dikirim lebih dulu.</p></div>
-<div class="card"><b>Harga harian</b><p>Harga per kg dikunci saat pesanan dibuat.</p></div>
-<div class="card"><b>Antar atau ambil</b><p>Pilih zona pengiriman atau ambil sendiri.</p></div></div></section>
-<section class="isi cerita" id="tentang"><h2>Dari petani mitra ke rumah Anda</h2><p data-k="tentang">Kami menghubungkan petani manggis lokal dengan pembeli, dengan timbangan dan pembayaran yang tercatat.</p></section>
-<footer id="kontak"><div><b>MANGGISKU</b><p data-k="alamat"></p><p data-k="jam"></p></div><div><a href="#katalog">Katalog</a><br><a href="admin.html">Masuk staf dan supplier</a></div></footer>
-<script src="js/config.js"></script><script src="js/toko.js"></script><script src="js/pwa.js"></script></body></html>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/toko.css?v=7"></head><body>
+<div class="atas"><span>🚚 Pengiriman lokal per zona</span><span>🕗 Harga diperbarui harian</span><span data-k="kontak"></span></div>
+<header class="kepala lebar"><a class="logo" href="#"><i>🌿</i><span>MANGGISKU<small>Segar dari kebun petani</small></span></a>
+<input id="cari" type="search" placeholder="Cari grade manggis…" aria-label="Cari"><a href="admin.html">👤 Masuk staf</a><a class="troli" href="#keranjang">🛒 Keranjang <b id="jml">0</b></a></header>
+<div class="menu lebar"><a class="tombol" href="#katalog">▦ Semua Grade</a><a class="aktif" href="#">Beranda</a><a href="#katalog">Katalog</a><a href="#tentang">Tentang Kami</a><a href="#kontak">Kontak</a></div>
+<div class="hero"><div class="lebar dua"><div><h1 data-k="judul">Dari Kebun Petani<em>Ke Meja Anda</em></h1>
+<p data-k="subjudul">Manggis pilihan yang ditimbang dan disortir per grade. Pesan online dengan harga harian yang jelas.</p>
+<a class="tombol" href="#katalog">Pesan Sekarang</a> <a class="tombol garis" href="#katalog">Lihat Katalog</a>
+<p class="ciri"><span>✔ Sortir per grade</span><span>⚖ Timbang tercatat</span><span>🌱 Dari petani</span><span>🏷 Harga jelas</span></p></div>
+<div class="gambar"><img id="foto" src="foto/hero.jpg" alt="Keranjang manggis"></div></div></div>
+<div class="bulat lebar" id="bulat"></div>
+<section class="lebar" id="katalog"><h2>Produk Unggulan 🌿</h2><p id="waktu">Memuat harga…</p><div id="produk" class="produk"></div></section>
+<section class="lebar card" id="keranjang"><h2>Keranjang</h2><div id="isi" class="grid"></div>
+<div class="grid"><label>Nama<input id="nama" maxlength="60"></label><label>No. WhatsApp<input id="wa" type="tel"></label><label>Pengiriman<select id="zona"><option value="">Ambil sendiri</option></select></label><label>Alamat / catatan<input id="alamat" maxlength="150"></label></div>
+<button id="pesan" disabled>Buat Pesanan</button><p id="hasil" role="status"></p></section>
+<div class="promo lebar" id="promo" hidden><div><h2>Panen Raya Manggis</h2><p data-k="promo"></p><a class="tombol" href="#katalog">Pesan Sekarang</a></div><img src="foto/promo.jpg" alt="" loading="lazy"></div>
+<section class="lebar dua" id="tentang"><div><h2>Mengapa Memilih MANGGISKU? 🌿</h2><div class="unggul">
+<div class="card"><i>☆</i><b>Sortir Ketat Per Grade</b><p>Setiap pasokan ditimbang lalu dipilah menjadi Super, A, dan B.</p></div>
+<div class="card"><i>📦</i><b>Stok Sistem FIFO</b><p>Buah yang masuk lebih dulu dikirim lebih dulu.</p></div>
+<div class="card"><i>🏷</i><b>Harga Harian</b><p>Harga per kg dikunci saat pesanan dibuat.</p></div>
+<div class="card"><i>🚚</i><b>Antar &amp; Ambil Sendiri</b><p>Pilih zona pengiriman atau ambil langsung.</p></div></div></div>
+<div class="cerita"><img src="foto/petani.jpg" alt="Petani membawa peti manggis" loading="lazy"><div><h3>Dari Kebun Petani ke Rumah Anda</h3><p data-k="tentang">Kami menghubungkan petani manggis lokal dengan pembeli, dengan timbangan dan pembayaran yang tercatat.</p></div></div></section>
+<section class="lebar ajakan"><div><h3>Info Harga Harian via WhatsApp</h3><a class="tombol" id="gabung" target="_blank" rel="noopener" hidden>Gabung Info Harga</a></div>
+<div><h3>Pasang Aplikasi MANGGISKU</h3><button id="pasang">Pasang Aplikasi</button></div></section>
+<footer id="kontak"><div class="lebar kolom"><div><b>MANGGISKU</b><p>Manggis segar dari kebun petani.</p></div>
+<div><b>Katalog</b><a href="#katalog">Grade Super</a><a href="#katalog">Grade A</a><a href="#katalog">Grade B</a></div>
+<div><b>Akun &amp; Portal</b><a href="admin.html">Login staf</a><a href="admin.html">Portal supplier</a></div>
+<div><b>Hubungi Kami</b><p data-k="alamat"></p><p data-k="kontak"></p><p data-k="jam"></p></div></div><p class="lebar">© 2026 MANGGISKU · Tunai · Transfer Bank · QRIS</p></footer>
+<script src="js/config.js"></script><script src="js/toko.js?v=7"></script><script src="js/pwa.js"></script></body></html>
