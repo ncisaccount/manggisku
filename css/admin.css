@@ -8,3 +8,5 @@ main{margin-left:240px;padding:0}.judul{background:#fff;border-bottom:1px solid 
 .garis{background:#E8EDDD;border-radius:9px;height:9px}.garis i{display:block;height:9px;background:#3F7D16;border-radius:9px}
 @media(max-width:700px){nav{width:auto}nav button,nav a{flex:0 0 auto;white-space:nowrap}.merek,.akun{display:none}main{margin:0;padding-bottom:80px}.judul,.badan{padding:14px}}
 @media print{main{margin:0}.judul{border:0}}
+#faktur{display:none}
+@media print{body.faktur{background:#fff}body.faktur>:not(#faktur){display:none!important}body.faktur #faktur{display:block;padding:12px}#faktur h1{color:#2F6412}#qr{margin-top:20px}}

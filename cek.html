@@ -1,0 +1,13 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cek Invoice · MANGGISKU</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div class="card login"><h1>Cek Invoice</h1><p id="hasil">Memeriksa…</p></div>
+<script src="js/config.js"></script><script>
+const q = new URLSearchParams(location.search), el = document.getElementById('hasil');
+fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'cek', payload: { id: q.get('id'), k: q.get('k') } }) })
+  .then(r => r.json()).then(r => {
+    if (!r.ok) throw new Error(r.error);
+    const d = r.data;
+    el.style.whiteSpace = 'pre-line';
+    el.textContent = `✔ Invoice asli\n${d.id}\n${new Date(d.waktu).toLocaleDateString('id-ID')}\nTotal Rp ${d.total.toLocaleString('id-ID')}\nStatus: ${d.bayar}`;
+  }).catch(x => el.textContent = '✖ ' + x.message);
+</script></body></html>

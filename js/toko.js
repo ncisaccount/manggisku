@@ -1,7 +1,7 @@
 const el = id => document.getElementById(id);
 const aman = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const rp = n => 'Rp ' + Number(n).toLocaleString('id-ID');
-let waToko = typeof WA_TOKO !== 'undefined' && !WA_TOKO.includes('x') ? WA_TOKO : '', produk = [], troli = {};
+let waToko = typeof WA_TOKO !== 'undefined' && !WA_TOKO.includes('x') ? WA_TOKO : '', produk = [], troli = {}, rekening = '';
 const gambar = p => `<img src="foto/${aman(p.id)}.jpg" alt="${aman(p.nama)}" onerror="this.src='foto/hero.jpg'">`;
 function tampil(data) {
   if (!data || !data.produk) throw new Error('Backend belum diperbarui (deploy New version).');
@@ -9,7 +9,7 @@ function tampil(data) {
   document.querySelectorAll('[data-k]').forEach(n => { if (k[n.dataset.k]) n.textContent = k[n.dataset.k]; });
   el('promo').hidden = !k.promo;
   if (/^https:\/\//.test(k.foto_hero || '')) el('foto').src = k.foto_hero;
-  waToko = k.wa || waToko;
+  waToko = k.wa || waToko; rekening = k.rekening || '';
   if (waToko) { el('gabung').hidden = false; el('gabung').href = 'https://wa.me/' + waToko + '?text=' + encodeURIComponent('Saya ingin info harga manggis harian.'); }
   el('zona').innerHTML = '<option value="">Ambil sendiri</option>' + data.zona.map(z => `<option value="${aman(z.id)}">${aman(z.nama)} (${rp(z.biaya)})</option>`).join('');
   produk = data.produk;
@@ -51,7 +51,7 @@ el('pesan').onclick = async () => {
   try {
     const r = await panggil('order', { rid, item, zona: el('zona').value, nama: el('nama').value, wa: el('wa').value, alamat: el('alamat').value });
     rid = crypto.randomUUID(); troli = {}; keranjang();
-    el('hasil').textContent = `Pesanan ${r.id} tercatat, total ${rp(r.total)}. Tunggu konfirmasi dan info pembayaran dari toko. `;
+    el('hasil').textContent = `Pesanan ${r.id} tercatat, total ${rp(r.total)}. ${rekening ? 'Tunggu konfirmasi stok dari toko sebelum transfer. Pembayaran ke: ' + rekening : 'Tunggu konfirmasi dan info pembayaran dari toko.'} `;
     if (waToko) {
       const a = document.createElement('a');
       a.className = 'tombol'; a.textContent = 'Konfirmasi via WhatsApp';
