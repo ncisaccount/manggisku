@@ -44,3 +44,8 @@ Harga Harian → Pasokan & Sortir → Penjualan. Coba dulu dengan data latihan.
 - Ongkir: menu Harga Harian > Simpan Zona. Biaya antar yang Anda bayar dicatat di Kas sebagai Beban.
 - Utang: isi "Dibayar sekarang" saat pasokan. Piutang: metode Tempo (Owner).
 - Supplier: buat akun peran Supplier, lalu pilih akunnya saat mencatat pasokan.
+
+## Tampilan toko baru
+1. Ganti Kode.gs, jalankan `upgrade`, deploy New version.
+2. Timpa index.html, css, js (kecuali config.js), lalu push. Muat ulang dengan Ctrl+F5.
+3. Isi teks, promo, foto, dan WhatsApp lewat admin.html > Isi Toko.

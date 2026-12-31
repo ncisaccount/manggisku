@@ -3,7 +3,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0)
 const rp = n => 'Rp ' + Math.round(n || 0).toLocaleString('id-ID');
 const simpanan = k => { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } };
 let token = simpanan('t'), D = simpanan('d'), hal = '', sibuk = false;
-const JUDUL = { stok: 'Stok', harga: 'Harga Harian', pasok: 'Pasokan & Sortir', jual: 'Penjualan', user: 'Pengguna', dash: 'Dashboard', kas: 'Kas & Modal', lap: 'Laporan', status: 'Pesanan', tagihan: 'Utang & Piutang', portal: 'Pasokan Saya' };
+const JUDUL = { stok: 'Stok', harga: 'Harga Harian', pasok: 'Pasokan & Sortir', jual: 'Penjualan', user: 'Pengguna', dash: 'Dashboard', kas: 'Kas & Modal', lap: 'Laporan', status: 'Pesanan', konten: 'Isi Toko', tagihan: 'Utang & Piutang', portal: 'Pasokan Saya' };
 const AKSI = { 'Baru': [['Menunggu Bayar', 'Terima'], ['Batal', 'Batal']], 'Menunggu Bayar': [['Diproses', 'Sudah dibayar'], ['Batal', 'Batal']], 'Diproses': [['Selesai', 'Selesai']] };
 const teksStruk = p => ['MANGGISKU', p.id, new Date(p.waktu).toLocaleString('id-ID'), p.pelanggan, '--------------------------------',
   ...p.item.map(i => `${i.nama}\n ${i.berat} kg x ${rp(i.harga)} = ${rp(i.berat * i.harga)}`), '--------------------------------',
@@ -50,6 +50,8 @@ const form = (id, isi, tombol) => `<form class="card" data-a="${id}"><div class=
 const nama = p => esc(p.nama);
 
 const HAL = {
+  konten: () => form('konten', [['judul','Judul utama'],['subjudul','Kalimat pendukung'],['foto_hero','Alamat foto utama (https://…)'],['promo','Teks promo (kosong = disembunyikan)'],['tentang','Tentang kami'],['alamat','Alamat'],['jam','Jam buka'],['kontak','Nomor kontak'],['wa','WhatsApp toko (628…)']]
+    .map(([k, l]) => input(k, l, 'text', `value="${esc(D.konten[k])}"`)).join(''), 'Simpan Isi Toko'),
   portal: () => tabel(['Tanggal', 'Kg', 'Harga/kg', 'Belum dibayar'], D.portal.map(p => [tgl(p.waktu), p.berat, rp(p.harga), p.sisa ? rp(p.sisa) : 'Lunas'])),
   tagihan: () => tabel(['Jenis', 'Pihak', 'Tanggal', 'Sisa'], D.tagihan.map(t => [t.jenis, t.pihak, tgl(t.waktu), rp(t.sisa)]))
     + (D.tagihan.length ? form('cicil', '<label>Tagihan<select name="id">' + D.tagihan.map(t => `<option value="${esc(t.id)}">${esc(t.jenis)} · ${esc(t.pihak)} · ${rp(t.sisa)}</option>`).join('')

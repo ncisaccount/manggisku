@@ -1,14 +1,20 @@
 const el = id => document.getElementById(id);
 const aman = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 let produk = [];
+let waToko = typeof WA_TOKO !== 'undefined' && !WA_TOKO.includes('x') ? WA_TOKO : '';
 function tampil(data) {
+  const k = data.konten || {};
+  document.querySelectorAll('[data-k]').forEach(n => { if (k[n.dataset.k]) n.textContent = k[n.dataset.k]; });
+  el('promo').hidden = !k.promo;
+  if (/^https:\/\//.test(k.foto_hero || '')) el('foto').src = k.foto_hero;
+  waToko = k.wa || waToko;
   const list = data.produk;
   el('zona').innerHTML = '<option value="">Ambil sendiri</option>' + data.zona.map(z => `<option value="${aman(z.id)}">${aman(z.nama)} (Rp ${Number(z.biaya).toLocaleString('id-ID')})</option>`).join('');
   produk = list;
   const terbaru = list.map(p => p.diperbarui).filter(Boolean).sort().pop();
   el('waktu').textContent = terbaru ? 'Harga diperbarui ' + new Date(terbaru).toLocaleString('id-ID') : 'Harga belum tersedia.';
-  el('produk').innerHTML = list.map(p => `<div class="card"><span class="label">${p.tersedia ? 'Tersedia' : 'Habis'}</span><h3>${aman(p.nama)}</h3>
-    <p>${p.harga ? 'Rp ' + p.harga.toLocaleString('id-ID') + ' /kg' : 'Hubungi kami'}</p>
+  el('produk').innerHTML = list.map(p => `<div class="card"><span class="label">${!p.harga ? 'Segera hadir' : p.tersedia ? 'Tersedia' : 'Habis'}</span><h3>${aman(p.nama)}</h3>
+    <p class="harga">${p.harga ? 'Rp ' + p.harga.toLocaleString('id-ID') + ' /kg' : 'Hubungi kami'}</p>
     <label>Jumlah (kg)<input type="number" min="0" step="0.5" data-id="${aman(p.id)}" ${p.tersedia && p.harga ? '' : 'disabled'}></label></div>`).join('');
   el('pesan').disabled = !list.some(p => p.tersedia && p.harga);
 }
@@ -23,9 +29,9 @@ el('pesan').onclick = async () => {
     rid = crypto.randomUUID();
     el('hasil').textContent = `Pesanan ${r.id} tercatat, total Rp ${r.total.toLocaleString('id-ID')}. Tunggu konfirmasi stok dan info pembayaran dari toko. `;
     document.querySelectorAll('[data-id]').forEach(i => i.value = '');
-    if (typeof WA_TOKO !== 'undefined') {
+    if (waToko) {
       const l = document.createElement('a');
-      l.href = 'https://wa.me/' + WA_TOKO + '?text=' + encodeURIComponent('Halo, saya sudah membuat pesanan ' + r.id);
+      l.href = 'https://wa.me/' + waToko + '?text=' + encodeURIComponent('Halo, saya sudah membuat pesanan ' + r.id);
       l.textContent = 'Konfirmasi via WhatsApp';
       el('hasil').append(l);
     }
