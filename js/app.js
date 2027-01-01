@@ -50,7 +50,7 @@ const form = (id, isi, tombol) => `<form class="card" data-a="${id}"><div class=
 const nama = p => esc(p.nama);
 
 const HAL = {
-  konten: () => form('konten', [['judul','Judul utama'],['subjudul','Kalimat pendukung'],['foto_hero','Alamat foto utama (https://…)'],['promo','Teks promo (kosong = disembunyikan)'],['tentang','Tentang kami'],['alamat','Alamat'],['jam','Jam buka'],['kontak','Nomor kontak'],['wa','WhatsApp toko (628…)'],['rekening','Info pembayaran (bank, nomor, atas nama)']]
+  konten: () => form('konten', [['judul','Judul utama'],['subjudul','Kalimat pendukung'],['foto_hero','Alamat foto utama (https://…)'],['promo','Teks promo (kosong = disembunyikan)'],['tentang','Tentang kami'],['alamat','Alamat'],['jam','Jam buka'],['kontak','Nomor kontak'],['wa','WhatsApp toko (628…)'],['rekening','Info pembayaran (bank, nomor, atas nama)'],['batas_jam','Batas bayar (jam, 0 = mati, kosong = 3)']]
     .map(([k, l]) => input(k, l, 'text', `value="${esc(D.konten[k])}"`)).join(''), 'Simpan Isi Toko'),
   portal: () => tabel(['Tanggal', 'Kg', 'Harga/kg', 'Belum dibayar'], D.portal.map(p => [tgl(p.waktu), p.berat, rp(p.harga), p.sisa ? rp(p.sisa) : 'Lunas'])),
   tagihan: () => tabel(['Jenis', 'Pihak', 'Tanggal', 'Sisa'], D.tagihan.map(t => [t.jenis, t.pihak, tgl(t.waktu), rp(t.sisa)]))
@@ -58,7 +58,7 @@ const HAL = {
       + '</select></label>' + input('nominal', 'Nominal', 'number', 'required') + '<label>Akun<select name="akun"><option>Tunai</option><option>Transfer</option></select></label>', 'Catat Pembayaran') : ''),
   status: () => D.pesanan.map(p => `<div class="card"><b>${esc(p.id)}</b> · ${esc(p.status)}<br>${esc(p.pelanggan)}<br>${p.item.map(i => esc(i.nama) + ' ' + i.berat + ' kg').join(', ')} · <b>${rp(+p.total + +p.ongkir)}</b><p>${
     (AKSI[p.status] || []).filter(a => a[0] !== 'Diproses' || ['Owner', 'Keuangan'].includes(D.user.role)).map(a => `<button data-id="${esc(p.id)}" data-ke="${a[0]}">${a[1]}</button> `).join('')
-  }<button data-id="${esc(p.id)}" data-x="struk">Struk</button> <button data-id="${esc(p.id)}" data-x="faktur">Invoice</button> <button data-id="${esc(p.id)}" data-x="wa">Kirim WA</button></p></div>`).join('') || '<div class="card">Belum ada pesanan.</div>',
+  }<button data-id="${esc(p.id)}" data-x="struk">Struk</button> <button data-id="${esc(p.id)}" data-x="faktur">Invoice</button> <button data-id="${esc(p.id)}" data-x="tautan">Kirim Tautan Bayar</button>${p.bukti ? ` <button data-id="${esc(p.id)}" data-x="bukti">Lihat Bukti</button>` : ''} <button data-id="${esc(p.id)}" data-x="wa">Kirim WA</button></p></div>`).join('') || '<div class="card">Belum ada pesanan.</div>',
   dash: () => {
     const hari = {};
     periode(D.keu.jual).forEach(x => hari[tgl(x.waktu)] = (hari[tgl(x.waktu)] || 0) + x.total);
@@ -146,3 +146,21 @@ if (D) api('boot').then(r => {
   simpan(r.data);
   if (!document.activeElement.matches('input,select') && !sibuk) render();
 }).catch(() => {});
+
+document.addEventListener('click', async e => {
+  const { x, id } = e.target.dataset;
+  if (x === 'tautan') {
+    const p = D.pesanan.find(p => p.id === id), no = (String(p.pelanggan).match(/\((\d+)\)/) || [])[1] || '';
+    const url = new URL(`lacak.html?id=${encodeURIComponent(id)}&k=${encodeURIComponent(p.kode)}`, location.href).href;
+    open('https://wa.me/' + no.replace(/^0/, '62') + '?text=' + encodeURIComponent(`Pesanan ${id}. Cek status dan unggah bukti transfer di sini: ${url}`));
+  }
+  if (x !== 'bukti') return;
+  e.target.disabled = true;
+  try {
+    const d = document.createElement('dialog'), img = new Image();
+    img.src = (await api('bukti', { id })).data; img.style.maxWidth = '80vw'; img.style.maxHeight = '80vh';
+    const tutup = document.createElement('button'); tutup.textContent = 'Tutup'; tutup.onclick = () => d.remove();
+    d.append(img, document.createElement('br'), tutup); document.body.append(d); d.showModal();
+  } catch (err) { toast(err.message, true); }
+  e.target.disabled = false;
+});

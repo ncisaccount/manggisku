@@ -51,7 +51,11 @@ el('pesan').onclick = async () => {
   try {
     const r = await panggil('order', { rid, item, zona: el('zona').value, nama: el('nama').value, wa: el('wa').value, alamat: el('alamat').value });
     rid = crypto.randomUUID(); troli = {}; keranjang();
-    el('hasil').textContent = `Pesanan ${r.id} tercatat, total ${rp(r.total)}. ${rekening ? 'Tunggu konfirmasi stok dari toko sebelum transfer. Pembayaran ke: ' + rekening : 'Tunggu konfirmasi dan info pembayaran dari toko.'} `;
+    const lacak = `lacak.html?id=${encodeURIComponent(r.id)}&k=${encodeURIComponent(r.kode)}`;
+    el('hasil').textContent = `Pesanan ${r.id} tercatat, total ${rp(r.total)}. ${rekening ? 'Tunggu konfirmasi stok dari toko sebelum transfer.' : 'Tunggu konfirmasi dari toko.'} Simpan tautan lacak untuk melihat status dan mengunggah bukti. `;
+    const tl = document.createElement('a');
+    tl.className = 'tombol garis'; tl.href = lacak; tl.textContent = 'Lacak Pesanan';
+    el('hasil').append(tl, ' ');
     if (waToko) {
       const a = document.createElement('a');
       a.className = 'tombol'; a.textContent = 'Konfirmasi via WhatsApp';
