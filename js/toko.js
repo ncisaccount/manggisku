@@ -2,7 +2,7 @@ const el = id => document.getElementById(id);
 const aman = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const rp = n => 'Rp ' + Number(n).toLocaleString('id-ID');
 let waToko = typeof WA_TOKO !== 'undefined' && !WA_TOKO.includes('x') ? WA_TOKO : '', produk = [], troli = {}, rekening = '';
-const gambar = p => `<img src="foto/${aman(p.id)}.jpg" alt="${aman(p.nama)}" onerror="this.src='foto/hero.jpg'">`;
+const gambar = p => `<img src="${p.foto ? aman(p.foto) : 'foto/' + aman(p.id) + '.jpg'}" alt="${aman(p.nama)}" onerror="this.src='foto/hero.jpg'">`;
 function tampil(data) {
   if (!data || !data.produk) throw new Error('Backend belum diperbarui (deploy New version).');
   const k = data.konten || {};
