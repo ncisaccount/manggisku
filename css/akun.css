@@ -1,0 +1,7 @@
+body{background:#FAF8EC}.atas{background:#2F6412;color:#fff;font-size:12px;padding:8px 24px}a{color:#2F6412;text-decoration:none;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#fff;padding:14px 24px;border-bottom:1px solid #E3E8DC}.logo{font-size:20px}
+#app{max-width:1200px;margin:24px auto;padding:0 16px}.dua{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}.dua>form{flex:1 1 280px;max-width:380px}.dua>div{flex:3 1 360px;min-width:0}
+form label{margin-bottom:10px}form button{width:100%}.masuk{max-width:420px;margin:auto}.tab{display:flex;gap:6px;margin-bottom:16px}.tab button{flex:1;background:#F7F9F2;color:#1A1A1A}.tab button.on{background:#3F7D16;color:#fff}
+.status{float:right;background:#EEF5E1;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:600}.tunggu{background:#FFD84D}
+.aksi{display:flex;gap:10px;flex-wrap:wrap}.aksi a,.aksi button{border:1px solid #E3E8DC;border-radius:8px;padding:10px 16px;background:#fff}.aksi button{color:#B91C1C}.aksi a.utama{background:#3F7D16;color:#fff}
+#pesan{position:fixed;left:16px;right:16px;bottom:16px;text-align:center;font-weight:600;color:#B91C1C}

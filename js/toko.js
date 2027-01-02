@@ -50,7 +50,7 @@ el('pesan').onclick = async () => {
   const item = Object.fromEntries(Object.entries(troli).filter(x => x[1] > 0));
   el('pesan').disabled = true; el('hasil').textContent = 'Mengirim…';
   try {
-    const r = await panggil('order', { rid, item, zona: el('zona').value, metode: document.querySelector('[name=metode]:checked').value, nama: el('nama').value, wa: el('wa').value, alamat: el('alamat').value });
+    const r = await panggil('order', { rid, item, token: localStorage.getItem('pelanggan') || '', zona: el('zona').value, metode: document.querySelector('[name=metode]:checked').value, nama: el('nama').value, wa: el('wa').value, alamat: el('alamat').value });
     rid = crypto.randomUUID(); troli = {}; keranjang();
     const lacak = `lacak.html?id=${encodeURIComponent(r.id)}&k=${encodeURIComponent(r.kode)}`;
     el('hasil').textContent = `Pesanan ${r.id} tercatat, total ${rp(r.total)}. ${rekening ? 'Tunggu konfirmasi stok dari toko sebelum transfer.' : 'Tunggu konfirmasi dari toko.'} Simpan tautan lacak untuk melihat status dan mengunggah bukti. `;

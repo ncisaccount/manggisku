@@ -52,3 +52,7 @@ function arahkan() {
 }
 addEventListener('hashchange', arahkan);
 arahkan();
+try {
+  const saya = JSON.parse(localStorage.getItem('profil'));
+  if (saya) { el('nama').value = saya.nama; el('wa').value = saya.wa; el('alamat').value = saya.alamat; }
+} catch {}
