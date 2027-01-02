@@ -8,6 +8,7 @@ function tampil(data) {
   const k = data.konten || {};
   document.querySelectorAll('[data-k]').forEach(n => { if (k[n.dataset.k]) n.textContent = k[n.dataset.k]; });
   el('promo').hidden = !k.promo;
+  if (window.pasangHero) pasangHero(data.hero || []);
   const u = data.ulasan || [];
   el('testimoni').hidden = !u.length;
   el('daftarUlasan').innerHTML = u.map(t => `<div class="card"><span aria-label="${+t.rating} dari 5 bintang">${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)}</span><p>“${aman(t.isi)}”</p><b>${aman(t.nama)}</b></div>`).join('');
