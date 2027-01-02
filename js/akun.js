@@ -27,7 +27,7 @@ function tampil() {
       return `<div class="card"><b>${aman(o.id)}</b> <small>${new Date(o.waktu).toLocaleString('id-ID')}</small>
         <span class="status ${tunggu ? 'tunggu' : ''}">${aman(o.status)}${tunggu && o.batas && !o.bukti ? ' · batas ' + new Date(o.batas).toLocaleTimeString('id-ID', { timeStyle: 'short' }) : ''}</span>
         <p><b>${o.item.map(aman).join(' + ')}</b><br>${aman(o.metode)}${o.bukti ? ' · bukti sudah dikirim' : ''}<br>Total <b>Rp ${o.total.toLocaleString('id-ID')}</b></p>
-        <div class="aksi">${tunggu && o.metode !== 'Tunai' ? `<a class="utama" href="lacak.html?${q}">Unggah Bukti Bayar</a>` : `<a href="lacak.html?${q}">Lacak</a>`}<a href="cek.html?${q}">Invoice</a>
+        <div class="aksi">${tunggu && o.metode !== 'Tunai' ? `<a class="utama" href="lacak.html?${q}">Unggah Bukti Bayar</a>` : `<a href="lacak.html?${q}">Lacak</a>`}<a href="cek.html?${q}">Invoice</a>${o.status === 'Selesai' ? `<a href="lacak.html?${q}">Beri Testimoni</a>` : ''}
         ${['Baru', 'Menunggu Bayar'].includes(o.status) && !o.bukti ? `<button data-batal="${aman(o.id)}">Batalkan Pesanan</button>` : ''}</div></div>`;
     }).join('') || '<div class="card">Belum ada pesanan. <a href="index.html#katalog">Mulai belanja</a></div>'}</div></div>`;
 }

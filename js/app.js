@@ -7,7 +7,7 @@ const JUDUL = { stok: 'Stok', harga: 'Harga Harian', pasok: 'Pasokan & Sortir', 
 const AKSI = { 'Baru': [['Menunggu Bayar', 'Terima'], ['Batal', 'Batal']], 'Menunggu Bayar': [['Diproses', 'Sudah dibayar'], ['Batal', 'Batal']], 'Diproses': [['Selesai', 'Selesai']] };
 const teksStruk = p => ['MANGGISKU', p.id, new Date(p.waktu).toLocaleString('id-ID'), p.pelanggan, '--------------------------------',
   ...p.item.map(i => `${i.nama}\n ${i.berat} kg x ${rp(i.harga)} = ${rp(i.berat * i.harga)}`), '--------------------------------',
-  'Ongkir ' + rp(p.ongkir), 'TOTAL ' + rp(+p.total + +p.ongkir), 'Status: ' + p.status, 'Terima kasih'].join('\n');
+  'Ongkir ' + rp(p.ongkir), ...(p.paket ? ['Paket: ' + p.paket] : []), 'TOTAL ' + rp(+p.total + +p.ongkir), 'Status: ' + p.status, 'Terima kasih'].join('\n');
 function struk(id) { $('#struk').textContent = teksStruk(D.pesanan.find(p => p.id === id)); print(); }
 const tgl = w => new Date(w).toLocaleDateString('sv-SE');
 let dari = tgl(Date.now()).slice(0, 8) + '01', sampai = tgl(Date.now());
@@ -56,7 +56,7 @@ const HAL = {
   tagihan: () => tabel(['Jenis', 'Pihak', 'Tanggal', 'Sisa'], D.tagihan.map(t => [t.jenis, t.pihak, tgl(t.waktu), rp(t.sisa)]))
     + (D.tagihan.length ? form('cicil', '<label>Tagihan<select name="id">' + D.tagihan.map(t => `<option value="${esc(t.id)}">${esc(t.jenis)} · ${esc(t.pihak)} · ${rp(t.sisa)}</option>`).join('')
       + '</select></label>' + input('nominal', 'Nominal', 'number', 'required') + '<label>Akun<select name="akun"><option>Tunai</option><option>Transfer</option></select></label>', 'Catat Pembayaran') : ''),
-  status: () => D.pesanan.map(p => `<div class="card"><b>${esc(p.id)}</b> · ${esc(p.status)}<br>${esc(p.pelanggan)}<br>${p.item.map(i => esc(i.nama) + ' ' + i.berat + ' kg').join(', ')} · <b>${rp(+p.total + +p.ongkir)}</b><p>${
+  status: () => D.pesanan.map(p => `<div class="card"><b>${esc(p.id)}</b> · ${esc(p.status)}<br>${esc(p.pelanggan)}<br>${p.paket ? '🎁 ' + esc(p.paket) + '<br>' : ''}${p.item.map(i => esc(i.nama) + ' ' + i.berat + ' kg').join(', ')} · <b>${rp(+p.total + +p.ongkir)}</b><p>${
     (AKSI[p.status] || []).filter(a => a[0] !== 'Diproses' || ['Owner', 'Keuangan'].includes(D.user.role)).map(a => `<button data-id="${esc(p.id)}" data-ke="${a[0]}">${a[1]}</button> `).join('')
   }<button data-id="${esc(p.id)}" data-x="struk">Struk</button> <button data-id="${esc(p.id)}" data-x="faktur">Invoice</button> <button data-id="${esc(p.id)}" data-x="tautan">Kirim Tautan Bayar</button>${p.bukti ? ` <button data-id="${esc(p.id)}" data-x="bukti">Lihat Bukti</button>` : ''} <button data-id="${esc(p.id)}" data-x="wa">Kirim WA</button></p></div>`).join('') || '<div class="card">Belum ada pesanan.</div>',
   dash: () => {
@@ -82,6 +82,7 @@ const HAL = {
       + D.produk.map(p => input(p.id, nama(p) + ' (kg)')).join('') + input('susut', 'Susut (kg)') + input('rusak', 'Rusak (kg)'), 'Setujui & Masukkan Stok')
     + tabel(['Waktu', 'Supplier', 'Kg'], D.pasokan.map(x => [new Date(x.waktu).toLocaleString('id-ID'), x.supplier, x.berat_kg])),
   jual: () => form('jual', input('pelanggan', 'Pelanggan', 'text') + D.produk.map(p => input(p.id, `${nama(p)} (kg) · ${rp(p.harga_jual)} · stok ${+(D.stok[p.id] || 0).toFixed(2)}`)).join('')
+      + (D.paket || []).filter(p => p.aktif !== 'tidak').map(p => input(p.id, `${esc(p.nama)} (paket) · ${rp(p.harga)}`)).join('')
       + '<label>Metode<select name="metode"><option>Tunai</option><option>Transfer</option>' + (D.user.role === 'Owner' ? '<option>Tempo</option>' : '') + '</select></label>', 'Bayar & Selesaikan')
     + tabel(['Nota', 'Pelanggan', 'Total'], D.pesanan.map(x => [x.id, x.pelanggan, rp(x.total)])),
   user: () => form('user', input('nama', 'Nama', 'text', 'required') + input('wa', 'No. WhatsApp', 'tel', 'required')
@@ -128,7 +129,7 @@ document.addEventListener('submit', async e => {
     if (D.produk.some(p => +p.harga_jual && Math.abs(v[p.id] / p.harga_jual - 1) > .3) && !confirm('Ada harga berubah lebih dari 30%. Lanjutkan?')) return;
   }
   if (a === 'pasok') v.grade = grade;
-  if (a === 'jual') v.item = grade;
+  if (a === 'jual') v.item = Object.assign(grade, Object.fromEntries((D.paket || []).map(p => [p.id, v[p.id] || 0])));
   // rid tetap sama bila dikirim ulang, supaya tidak tercatat ganda
   if (a !== 'login') v.rid = f.dataset.rid ||= crypto.randomUUID();
   const b = f.querySelector('button'), teks = b.textContent;

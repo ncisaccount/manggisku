@@ -9,7 +9,7 @@ document.addEventListener('click', e => {
     <table><tr><th>Produk</th><th>Berat</th><th>Harga/kg</th><th>Jumlah</th></tr>${p.item.map(i =>
       `<tr><td>${esc(i.nama)}</td><td>${i.berat} kg</td><td>${rp(i.harga)}</td><td>${rp(i.berat * i.harga)}</td></tr>`).join('')}
     <tr><td colspan="3">Ongkir</td><td>${rp(p.ongkir)}</td></tr><tr><th colspan="3">Total</th><th>${rp(+p.total + +p.ongkir)}</th></tr></table>
-    ${p.bayar === 'BELUM LUNAS' && k.rekening ? `<p>Pembayaran: ${esc(k.rekening)}</p>` : ''}<div id="qr"></div><small>Pindai QR untuk memeriksa keaslian invoice.</small>`;
+    ${p.bayar === 'BELUM LUNAS' && k.rekening ? `<p>Pembayaran: ${esc(k.rekening)}</p>` : ''}${p.paket ? `<p>Termasuk paket: ${esc(p.paket)} (harga per kg menyesuaikan harga paket)</p>` : ''}<div id="qr"></div><small>Pindai QR untuk memeriksa keaslian invoice.</small>`;
   if (window.QRCode) new QRCode($('#qr'), { text: url, width: 110, height: 110 });
   else $('#qr').textContent = url;
   document.body.classList.add('faktur');

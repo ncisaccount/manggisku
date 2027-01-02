@@ -26,3 +26,4 @@ body[data-v=keranjang] :is(.hero,.bulat,.promo,#tentang,.ajakan,#katalog){displa
 .baris{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #E3E8DC}.baris img{width:64px;height:64px;object-fit:cover;border-radius:8px}.baris>div{flex:1}
 .pilih{display:flex;gap:10px;align-items:center;border:1px solid #E3E8DC;border-radius:8px;padding:10px;margin-bottom:8px;font-size:14px}.pilih[hidden]{display:none}.pilih input{display:inline;width:auto;min-height:0}.pilih:has(:checked){border-color:#3F7D16;background:#EEF5E1}
 .total{font-size:18px;font-weight:700;border-top:1px solid #E3E8DC;padding-top:12px}.kanan{float:right}#pesan{width:100%}
+body:is([data-v=katalog],[data-v=keranjang]) #testimoni{display:none}

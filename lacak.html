@@ -1,30 +1,62 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lacak Pesanan · MANGGISKU</title><link rel="stylesheet" href="css/style.css"></head><body>
-<div class="card login"><h1>Lacak Pesanan</h1><p id="info" style="white-space:pre-line">Memuat…</p>
-<div id="kirim" hidden><label>Foto bukti transfer<input type="file" id="foto" accept="image/*"></label><p><button id="unggah">Unggah Bukti</button></p></div><p id="pesan" role="status"></p></div>
+<title>Lacak Pesanan · MANGGISKU</title><link rel="stylesheet" href="css/style.css">
+<style>.login{max-width:440px}label{margin-bottom:10px}#info{white-space:pre-line}.alur{padding-left:20px}.alur li{color:#999;margin:4px 0}.alur li.lewat{color:#3F7D16;font-weight:600}a{color:#2F6412}</style></head><body>
+<div class="card login"><p><a href="index.html">← Beranda</a></p><h1>Lacak Pesanan</h1>
+<form id="cari" hidden><label>Nomor pesanan<input name="id" placeholder="ON-1798…" required></label><label>4 digit akhir WhatsApp (untuk rincian, opsional)<input name="wa4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label><button>Lacak</button></form>
+<ol class="alur" id="alur"></ol><p id="info"></p>
+<div id="kirim" hidden><label>Foto bukti transfer<input type="file" id="foto" accept="image/*"></label><p><button id="unggah">Unggah Bukti</button></p></div>
+<form id="ulas" hidden><h2>Beri Testimoni</h2><label>Nama yang ditampilkan<input name="nama" maxlength="40" required></label>
+<label>Bintang<select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+<label>Ulasan (boleh tampil di halaman toko)<input name="isi" minlength="5" maxlength="300" required></label><button>Kirim Testimoni</button></form>
+<p id="pesan" role="status"></p></div>
 <script src="js/config.js"></script><script>
 const el = i => document.getElementById(i), q = new URLSearchParams(location.search), dasar = { id: q.get('id'), k: q.get('k') };
 const api = (action, payload) => fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, payload }) })
   .then(r => r.json()).then(r => { if (!r.ok) throw new Error(r.error); return r.data; });
+const LANGKAH = [['Baru', 'Pesanan diterima sistem'], ['Menunggu Bayar', 'Menunggu pembayaran'], ['Diproses', 'Dibayar, sedang diproses'], ['Selesai', 'Selesai']];
+function alur(status) {
+  const n = LANGKAH.findIndex(x => x[0] === status);
+  el('alur').innerHTML = status === 'Batal' ? '<li class="lewat">Pesanan dibatalkan</li>' : LANGKAH.map((x, i) => `<li class="${i <= n ? 'lewat' : ''}">${x[1]}</li>`).join('');
+}
 const muat = () => api('lacak', dasar).then(d => {
-  el('info').textContent = [d.id, 'Status: ' + d.status, 'Total: Rp ' + d.total.toLocaleString('id-ID'),
-    d.rekening && 'Transfer ke: ' + d.rekening, d.batas && !d.bukti && 'Batas bayar: ' + new Date(d.batas).toLocaleString('id-ID'),
-    d.bukti && 'Bukti sudah diterima, menunggu pemeriksaan.'].filter(Boolean).join('\n');
+  alur(d.status);
+  el('info').textContent = [d.id, 'Total: Rp ' + d.total.toLocaleString('id-ID'), d.rekening && 'Transfer ke: ' + d.rekening,
+    d.batas && !d.bukti && 'Batas bayar: ' + new Date(d.batas).toLocaleString('id-ID'), d.bukti && d.status === 'Menunggu Bayar' && 'Bukti sudah diterima, menunggu pemeriksaan.',
+    d.diulas && 'Testimoni sudah dikirim. Terima kasih.'].filter(Boolean).join('\n');
   el('kirim').hidden = d.status !== 'Menunggu Bayar';
+  el('ulas').hidden = d.status !== 'Selesai' || d.diulas;
   if (/^https:\/\//.test(d.qris)) { const g = el('qris') || el('info').appendChild(new Image()); g.id = 'qris'; g.src = d.qris; g.alt = 'Kode QRIS'; g.style.maxWidth = '100%'; }
 }).catch(x => el('info').textContent = x.message);
-el('unggah').onclick = async () => {
+async function jalankan(tombol, kerja) {
+  tombol.disabled = true; el('pesan').textContent = 'Memproses…';
+  try { el('pesan').textContent = await kerja() || ''; } catch (x) { el('pesan').textContent = x.message; }
+  tombol.disabled = false;
+}
+el('cari').onsubmit = e => {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(e.target));
+  el('alur').innerHTML = el('info').textContent = '';
+  jalankan(e.target.querySelector('button'), async () => {
+    const d = await api('cari', v);
+    if (d.kode) return location.assign(`lacak.html?id=${encodeURIComponent(d.id)}&k=${encodeURIComponent(d.kode)}`);
+    alur(d.status); el('info').textContent = d.id + '\nDibuat / diperbarui: ' + new Date(d.waktu).toLocaleString('id-ID');
+  });
+};
+el('unggah').onclick = e => {
   const f = el('foto').files[0];
   if (!f) return el('pesan').textContent = 'Pilih foto dulu.';
-  el('unggah').disabled = true; el('pesan').textContent = 'Mengunggah…';
-  try {
+  jalankan(e.target, async () => {
     const img = await createImageBitmap(f), s = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement('canvas');
     c.width = img.width * s; c.height = img.height * s;
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
     await api('unggah', { ...dasar, data: c.toDataURL('image/jpeg', 0.8).split(',')[1] });
-    el('pesan').textContent = 'Bukti terkirim.'; await muat();
-  } catch (x) { el('pesan').textContent = x.message; }
-  el('unggah').disabled = false;
+    await muat(); return 'Bukti terkirim.';
+  });
 };
-muat();
+el('ulas').onsubmit = e => {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(e.target));
+  jalankan(e.target.querySelector('button'), async () => { await api('ulas', { ...dasar, ...v }); await muat(); return 'Testimoni terkirim, menunggu persetujuan.'; });
+};
+if (dasar.id && dasar.k) muat(); else el('cari').hidden = false;
 </script></body></html>

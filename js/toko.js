@@ -8,6 +8,9 @@ function tampil(data) {
   const k = data.konten || {};
   document.querySelectorAll('[data-k]').forEach(n => { if (k[n.dataset.k]) n.textContent = k[n.dataset.k]; });
   el('promo').hidden = !k.promo;
+  const u = data.ulasan || [];
+  el('testimoni').hidden = !u.length;
+  el('daftarUlasan').innerHTML = u.map(t => `<div class="card"><span aria-label="${+t.rating} dari 5 bintang">${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)}</span><p>“${aman(t.isi)}”</p><b>${aman(t.nama)}</b></div>`).join('');
   el('opsiQris').hidden = !k.qris;
   if (/^https:\/\//.test(k.foto_hero || '')) el('foto').src = k.foto_hero;
   waToko = k.wa || waToko; rekening = k.rekening || '';
@@ -24,7 +27,7 @@ function kartu() {
   el('produk').innerHTML = produk.filter(p => p.nama.toLowerCase().includes(q)).map(p => {
     const bisa = p.tersedia && p.harga;
     return `<div class="card"><span class="label">${!p.harga ? 'Segera hadir' : p.tersedia ? 'Tersedia' : 'Habis'}</span>${gambar(p)}<b>${aman(p.nama)}</b>
-      <p class="harga">${p.harga ? rp(p.harga) + ' <small>/kg</small>' : 'Hubungi kami'}</p><button data-add="${aman(p.id)}" ${bisa ? '' : 'disabled'}>🛒 Keranjang</button></div>`;
+      <p class="harga">${p.harga ? rp(p.harga) + (p.paket ? ' <small>/paket</small>' : ' <small>/kg</small>') : 'Hubungi kami'}${p.coret ? ` <small><s>${rp(p.coret)}</s></small>` : ''}</p>${p.paket ? `<small>${aman(p.isi)}</small>` : ''}<button data-add="${aman(p.id)}" ${bisa ? '' : 'disabled'}>🛒 Keranjang</button></div>`;
   }).join('');
 }
 function keranjang() {
