@@ -50,7 +50,7 @@ const form = (id, isi, tombol) => `<form class="card" data-a="${id}"><div class=
 const nama = p => esc(p.nama);
 
 const HAL = {
-  konten: () => form('konten', [['judul','Judul utama'],['subjudul','Kalimat pendukung'],['foto_hero','Alamat foto utama (https://…)'],['promo','Teks promo (kosong = disembunyikan)'],['tentang','Tentang kami'],['alamat','Alamat'],['jam','Jam buka'],['kontak','Nomor kontak'],['wa','WhatsApp toko (628…)'],['rekening','Info pembayaran (bank, nomor, atas nama)'],['batas_jam','Batas bayar (jam, 0 = mati, kosong = 3)']]
+  konten: () => form('konten', [['judul','Judul utama'],['subjudul','Kalimat pendukung'],['foto_hero','Alamat foto utama (https://…)'],['promo','Teks promo (kosong = disembunyikan)'],['tentang','Tentang kami'],['alamat','Alamat'],['jam','Jam buka'],['kontak','Nomor kontak'],['wa','WhatsApp toko (628…)'],['rekening','Info pembayaran (bank, nomor, atas nama)'],['qris','Alamat gambar QRIS (https://…, opsional)'],['batas_jam','Batas bayar (jam, 0 = mati, kosong = 3)']]
     .map(([k, l]) => input(k, l, 'text', `value="${esc(D.konten[k])}"`)).join(''), 'Simpan Isi Toko'),
   portal: () => tabel(['Tanggal', 'Kg', 'Harga/kg', 'Belum dibayar'], D.portal.map(p => [tgl(p.waktu), p.berat, rp(p.harga), p.sisa ? rp(p.sisa) : 'Lunas'])),
   tagihan: () => tabel(['Jenis', 'Pihak', 'Tanggal', 'Sisa'], D.tagihan.map(t => [t.jenis, t.pihak, tgl(t.waktu), rp(t.sisa)]))

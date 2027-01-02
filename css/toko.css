@@ -15,3 +15,14 @@ html{scroll-behavior:smooth}body{background:#fff}.lebar{max-width:1240px;margin:
 .cerita{display:flex;flex-wrap:wrap;background:#EEF5E1;border-radius:12px;overflow:hidden}.cerita img{flex:1 1 200px;min-width:0;height:420px;object-fit:cover}.cerita div{flex:1 1 180px;padding:20px;align-self:center}
 .ajakan{display:flex;flex-wrap:wrap;gap:24px;background:#EEF5E1;border-radius:12px;padding:24px;width:calc(100% - 32px)}.ajakan>div{flex:1 1 280px}
 footer{background:#2F6412;color:#fff;padding:8px 0;font-size:13px}.kolom{display:flex;flex-wrap:wrap;gap:32px}.kolom>div{flex:1 1 180px}.kolom a{display:block;margin-top:8px}
+
+#detail,#keranjang,#saring{display:none}
+body[data-v=katalog] :is(.hero,.bulat,.promo,#tentang,.ajakan){display:none}body[data-v=katalog] :is(#detail,#saring){display:flex}
+body[data-v=keranjang] :is(.hero,.bulat,.promo,#tentang,.ajakan,#katalog){display:none}body[data-v=keranjang] #keranjang{display:block}
+#detail{flex-wrap:wrap;gap:32px;width:calc(100% - 32px)}#detail>img{flex:1 1 300px;max-width:480px;min-width:0;aspect-ratio:1;object-fit:cover;border-radius:10px}#detail>div{flex:1 1 300px}
+.chip{gap:8px;flex-wrap:wrap;justify-content:flex-end}.chip button{background:#fff;color:#1A1A1A;border:1px solid #E3E8DC;border-radius:99px}.chip button.on{background:#3F7D16;color:#fff}
+.stepper{display:inline-flex;align-items:center;gap:10px;border:1px solid #E3E8DC;border-radius:8px}.stepper button{background:#fff;color:#1A1A1A;min-width:44px}
+.kasir{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:24px;align-items:start}.kasir>div{min-width:0}
+.baris{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #E3E8DC}.baris img{width:64px;height:64px;object-fit:cover;border-radius:8px}.baris>div{flex:1}
+.pilih{display:flex;gap:10px;align-items:center;border:1px solid #E3E8DC;border-radius:8px;padding:10px;margin-bottom:8px;font-size:14px}.pilih[hidden]{display:none}.pilih input{display:inline;width:auto;min-height:0}.pilih:has(:checked){border-color:#3F7D16;background:#EEF5E1}
+.total{font-size:18px;font-weight:700;border-top:1px solid #E3E8DC;padding-top:12px}.kanan{float:right}#pesan{width:100%}

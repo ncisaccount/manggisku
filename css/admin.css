@@ -10,3 +10,4 @@ main{margin-left:240px;padding:0}.judul{background:#fff;border-bottom:1px solid 
 @media print{main{margin:0}.judul{border:0}}
 #faktur{display:none}
 @media print{body.faktur{background:#fff}body.faktur>:not(#faktur){display:none!important}body.faktur #faktur{display:block;padding:12px}#faktur h1{color:#2F6412}#qr{margin-top:20px}}
+.masuk{min-height:100vh;display:grid;place-content:center;gap:20px;padding:16px;background:#FAF8EC;text-align:center}.masuk form{width:min(420px,90vw);text-align:left;margin:0}.masuk button{width:100%;margin-top:10px}.masuk .logo{color:#3F7D16;font-size:24px;font-weight:700}

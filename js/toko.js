@@ -8,10 +8,11 @@ function tampil(data) {
   const k = data.konten || {};
   document.querySelectorAll('[data-k]').forEach(n => { if (k[n.dataset.k]) n.textContent = k[n.dataset.k]; });
   el('promo').hidden = !k.promo;
+  el('opsiQris').hidden = !k.qris;
   if (/^https:\/\//.test(k.foto_hero || '')) el('foto').src = k.foto_hero;
   waToko = k.wa || waToko; rekening = k.rekening || '';
   if (waToko) { el('gabung').hidden = false; el('gabung').href = 'https://wa.me/' + waToko + '?text=' + encodeURIComponent('Saya ingin info harga manggis harian.'); }
-  el('zona').innerHTML = '<option value="">Ambil sendiri</option>' + data.zona.map(z => `<option value="${aman(z.id)}">${aman(z.nama)} (${rp(z.biaya)})</option>`).join('');
+  el('zona').innerHTML = '<option value="">Ambil sendiri</option>' + data.zona.map(z => `<option value="${aman(z.id)}" data-biaya="${+z.biaya}">${aman(z.nama)} (${rp(z.biaya)})</option>`).join('');
   produk = data.produk;
   const baru = produk.map(p => p.diperbarui).filter(Boolean).sort().pop();
   el('waktu').textContent = baru ? 'Harga harian diperbarui ' + new Date(baru).toLocaleString('id-ID') : 'Harga belum tersedia.';
@@ -49,7 +50,7 @@ el('pesan').onclick = async () => {
   const item = Object.fromEntries(Object.entries(troli).filter(x => x[1] > 0));
   el('pesan').disabled = true; el('hasil').textContent = 'Mengirim…';
   try {
-    const r = await panggil('order', { rid, item, zona: el('zona').value, nama: el('nama').value, wa: el('wa').value, alamat: el('alamat').value });
+    const r = await panggil('order', { rid, item, zona: el('zona').value, metode: document.querySelector('[name=metode]:checked').value, nama: el('nama').value, wa: el('wa').value, alamat: el('alamat').value });
     rid = crypto.randomUUID(); troli = {}; keranjang();
     const lacak = `lacak.html?id=${encodeURIComponent(r.id)}&k=${encodeURIComponent(r.kode)}`;
     el('hasil').textContent = `Pesanan ${r.id} tercatat, total ${rp(r.total)}. ${rekening ? 'Tunggu konfirmasi stok dari toko sebelum transfer.' : 'Tunggu konfirmasi dari toko.'} Simpan tautan lacak untuk melihat status dan mengunggah bukti. `;

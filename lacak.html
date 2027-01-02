@@ -11,6 +11,7 @@ const muat = () => api('lacak', dasar).then(d => {
     d.rekening && 'Transfer ke: ' + d.rekening, d.batas && !d.bukti && 'Batas bayar: ' + new Date(d.batas).toLocaleString('id-ID'),
     d.bukti && 'Bukti sudah diterima, menunggu pemeriksaan.'].filter(Boolean).join('\n');
   el('kirim').hidden = d.status !== 'Menunggu Bayar';
+  if (/^https:\/\//.test(d.qris)) { const g = el('qris') || el('info').appendChild(new Image()); g.id = 'qris'; g.src = d.qris; g.alt = 'Kode QRIS'; g.style.maxWidth = '100%'; }
 }).catch(x => el('info').textContent = x.message);
 el('unggah').onclick = async () => {
   const f = el('foto').files[0];

@@ -1,7 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MANGGISKU · Manggis Segar</title><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#2F6412">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/toko.css?v=7"></head><body>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/toko.css?v=12"></head><body>
 <div class="atas"><span>🚚 Pengiriman lokal per zona</span><span>🕗 Harga diperbarui harian</span><span data-k="kontak"></span></div>
 <header class="kepala lebar"><a class="logo" href="#"><i>🌿</i><span>MANGGISKU<small>Segar dari kebun petani</small></span></a>
 <input id="cari" type="search" placeholder="Cari grade manggis…" aria-label="Cari"><a href="admin.html">👤 Masuk staf</a><a class="troli" href="#keranjang">🛒 Keranjang <b id="jml">0</b></a></header>
@@ -12,10 +12,14 @@
 <p class="ciri"><span>✔ Sortir per grade</span><span>⚖ Timbang tercatat</span><span>🌱 Dari petani</span><span>🏷 Harga jelas</span></p></div>
 <div class="gambar"><img id="foto" src="foto/hero.jpg" alt="Keranjang manggis"></div></div></div>
 <div class="bulat lebar" id="bulat"></div>
-<section class="lebar" id="katalog"><h2>Produk Unggulan 🌿</h2><p id="waktu">Memuat harga…</p><div id="produk" class="produk"></div></section>
-<section class="lebar card" id="keranjang"><h2>Keranjang</h2><div id="isi" class="grid"></div>
-<div class="grid"><label>Nama<input id="nama" maxlength="60"></label><label>No. WhatsApp<input id="wa" type="tel"></label><label>Pengiriman<select id="zona"><option value="">Ambil sendiri</option></select></label><label>Alamat / catatan<input id="alamat" maxlength="150"></label></div>
-<button id="pesan" disabled>Buat Pesanan</button><p id="hasil" role="status"></p></section>
+<section class="lebar card" id="detail"></section>
+<section class="lebar" id="katalog"><div id="saring" class="chip"></div><h2>Produk Unggulan 🌿</h2><p id="waktu">Memuat harga…</p><div id="produk" class="produk"></div></section>
+<section class="lebar" id="keranjang"><h2>Keranjang &amp; Checkout</h2><div class="kasir"><div>
+<div class="card"><h3>Daftar Belanja</h3><div id="isi"></div></div>
+<div class="card"><h3>Pengiriman &amp; Alamat</h3><div class="grid"><label>Pengiriman<select id="zona"><option value="">Ambil sendiri</option></select></label><label>Nama<input id="nama" maxlength="60"></label><label>No. WhatsApp<input id="wa" type="tel"></label></div><label>Alamat lengkap / catatan<input id="alamat" maxlength="150"></label></div></div>
+<div class="card"><h3>Pembayaran &amp; Ringkasan</h3><label class="pilih" id="opsiQris" hidden><input type="radio" name="metode" value="QRIS"> QRIS</label><label class="pilih" ><input type="radio" name="metode" value="Transfer" checked> Transfer Bank</label><label class="pilih" ><input type="radio" name="metode" value="Tunai"> Tunai (saat ambil / diterima)</label>
+<p>Subtotal barang<b id="sub" class="kanan">Rp 0</b></p><p>Ongkos kirim<b id="ongkir" class="kanan">Rp 0</b></p><p class="total">Total<b id="total" class="kanan">Rp 0</b></p>
+<button id="pesan" disabled>Buat Pesanan Sekarang</button><p id="hasil" role="status"></p></div></div></section>
 <div class="promo lebar" id="promo" hidden><div><h2>Panen Raya Manggis</h2><p data-k="promo"></p><a class="tombol" href="#katalog">Pesan Sekarang</a></div><img src="foto/promo.jpg" alt="" loading="lazy"></div>
 <section class="lebar dua" id="tentang"><div><h2>Mengapa Memilih MANGGISKU? 🌿</h2><div class="unggul">
 <div class="card"><i>☆</i><b>Sortir Ketat Per Grade</b><p>Setiap pasokan ditimbang lalu dipilah menjadi Super, A, dan B.</p></div>
@@ -29,4 +33,4 @@
 <div><b>Katalog</b><a href="#katalog">Grade Super</a><a href="#katalog">Grade A</a><a href="#katalog">Grade B</a></div>
 <div><b>Akun &amp; Portal</b><a href="admin.html">Login staf</a><a href="admin.html">Portal supplier</a></div>
 <div><b>Hubungi Kami</b><p data-k="alamat"></p><p data-k="kontak"></p><p data-k="jam"></p></div></div><p class="lebar">© 2026 MANGGISKU · Tunai · Transfer Bank · QRIS</p></footer>
-<script src="js/config.js"></script><script src="js/toko.js?v=11"></script><script src="js/pwa.js"></script></body></html>
+<script src="js/config.js"></script><script src="js/toko.js?v=12"></script><script src="js/halaman.js?v=12"></script><script src="js/pwa.js"></script></body></html>
